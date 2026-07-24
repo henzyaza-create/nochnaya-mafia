@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOCHNAYA — Penguasa Las Venturas</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Cinzel & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+    </style>
+</head>
+<body class="bg-neutral-950 text-neutral-200 antialiased selection:bg-red-700 selection:text-white">
+
+    <!-- Background Audio Element -->
+    <audio id="bg-music" loop preload="auto">
+        <!-- Lagu Klasik Rusia: Tyomnaya Noch (Dark Night) -->
+        <source src="https://ia800501.us.archive.org/28/items/MarkBernesDarkNightTyomnayaNoch/MarkBernes-DarkNighttyomnayaNoch.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- Floating Audio Control Widget -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="music-toggle" onclick="toggleAudio()" class="flex items-center gap-3 bg-neutral-900/90 hover:bg-red-950/90 border border-amber-900/50 text-neutral-200 px-4 py-3 rounded-full shadow-2xl backdrop-blur-md transition-all duration-300 group">
+            <span id="music-icon" class="text-red-600 text-lg group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-compact-disc fa-spin" style="animation-duration: 4s;"></i>
+            </span>
+            <span id="music-text" class="text-xs font-semibold tracking-wider uppercase text-neutral-300">
+                Musik: Nonaktif
+            </span>
+        </button>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-40 bg-neutral-950/90 backdrop-blur-md border-b border-neutral-800/80">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-cinzel text-2xl font-bold tracking-widest text-red-600 flex items-center gap-2">
+                <i class="fa-solid fa-crown"></i> NOCHNAYA
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold tracking-wider text-neutral-300">
+                <a href="#about" class="hover:text-red-500 transition-colors">FILOSOFI</a>
+                <a href="#hierarchy" class="hover:text-red-500 transition-colors">HIRARKI</a>
+                <a href="#territory" class="hover:text-red-500 transition-colors">WILAYAH</a>
+                <a href="#join" class="hover:text-red-500 transition-colors">REKRUTMEN</a>
+            </div>
+            <a href="#join" class="px-5 py-2 text-xs font-bold tracking-wider text-white bg-red-700 hover:bg-red-800 uppercase rounded transition shadow-md shadow-red-950">
+                Sumpah Setia
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 bg-cover bg-center bg-no-repeat" style="background-image: url('input_file_0.png');">
+        <!-- Overlay Gradien Mahoni/Cokelat Gelap ke Hitam -->
+        <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/80 to-amber-950/70"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center px-6 py-20">
+            <span class="inline-block py-1.5 px-4 mb-6 text-xs font-bold tracking-widest uppercase bg-red-950/80 text-red-400 border border-red-800/50 rounded-full shadow-lg">
+                Penguasa Mutlak Las Venturas
+            </span>
+            <h1 class="font-cinzel text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider text-white mb-6 uppercase drop-shadow-2xl">
+                Darah. Loyalitas.<br><span class="text-red-600">Kehormatan.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-neutral-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Di bawah naungan bayangan malam Las Venturas, kami bukan sekadar bertahan—kami yang memegang hukum, menguasai jalanan, dan menentukan takdir.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#join" class="px-8 py-4 bg-red-700 hover:bg-red-800 text-white font-bold tracking-wider uppercase rounded shadow-xl shadow-red-950/50 transition duration-300">
+                    Kirim Penghormatan
+                </a>
+                <a href="#about" class="px-8 py-4 bg-neutral-900/90 hover:bg-neutral-800 border border-amber-900/50 text-neutral-200 font-bold tracking-wider uppercase rounded transition duration-300">
+                    Pelajari Filosofi
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Philosophy Section -->
+    <section id="about" class="py-24 bg-neutral-950 relative border-t border-neutral-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="w-12 h-1 bg-red-600"></div>
+                    <h2 class="font-cinzel text-3xl md:text-4xl font-bold text-white tracking-wide">
+                        Keluarga Di Atas Segalanya
+                    </h2>
+                    <p class="text-neutral-400 leading-relaxed">
+                        <strong class="text-neutral-200">Nochnaya</strong> berdiri teguh di atas fondasi loyalitas tanpa syarat. Kami bukan sekadar faksi atau organisasi biasa; kami adalah dinasti penguasa tanah Las Venturas yang tak tergoyahkan.
+                    </p>
+                    <p class="text-neutral-400 leading-relaxed">
+                        Musuh datang dan pergi, namun persatuan yang ditempa oleh komitmen dan aturan baja tidak tergolong mudah dikalahkan. Di kota yang penuh kekacauan ini, Nochnaya adalah pilar utama dominasi.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-amber-950/40">
+                        <div class="border-l-2 border-red-600 pl-4">
+                            <span class="block text-2xl font-bold font-cinzel text-white">100%</span>
+                            <span class="text-xs text-neutral-500 uppercase tracking-wider">Loyalitas Mutlak</span>
+                        </div>
+                        <div class="border-l-2 border-amber-800 pl-4">
+                            <span class="block text-2xl font-bold font-cinzel text-white">Las Venturas</span>
+                            <span class="text-xs text-neutral-500 uppercase tracking-wider">Wilayah Kekuasaan</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card Highlights -->
+                <div class="bg-gradient-to-br from-neutral-900 to-amber-950/30 p-8 rounded-lg border border-amber-900/40 shadow-2xl relative">
+                    <div class="absolute top-4 right-4 text-red-950/30 text-8xl font-cinzel select-none pointer-events-none">N</div>
+                    <h3 class="font-cinzel text-xl font-bold text-red-500 mb-6 uppercase tracking-wider flex items-center gap-3">
+                        <i class="fa-solid fa-shield-halved"></i> Kode Etik Nochnaya
+                    </h3>
+                    <ul class="space-y-4 text-sm text-neutral-300">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-red-600 mt-1"></i>
+                            <span><strong>Hukum Kode Etik:</strong> Pengkhianatan dibayar dengan darah, tidak ada kompromi maupun kesempatan kedua.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-red-600 mt-1"></i>
+                            <span><strong>Keutahuan Kolektif:</strong> Satu orang terluka, seluruh keluarga Nochnaya akan bergerak merespons.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-red-600 mt-1"></i>
+                            <span><strong>Dominasi Mutlak:</strong> Menguasai aset strategis dan bisnis Las Venturas secara taktis dan profesional.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hierarchy / Ranks Section -->
+    <section id="hierarchy" class="py-24 bg-neutral-900/60 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-red-500 uppercase">Struktur Kepemimpinan</span>
+                <h2 class="font-cinzel text-3xl md:text-4xl font-bold text-white mt-2">Tingkatan Hirarki Nochnaya</h2>
+                <div class="w-16 h-1 bg-red-600 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Hierarchy Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Pakhan -->
+                <div class="bg-neutral-950 p-6 rounded-lg border border-red-900/60 hover:border-red-600 transition-all duration-300 group relative overflow-hidden shadow-xl">
+                    <div class="absolute -right-4 -bottom-4 text-red-950/20 text-7xl font-cinzel group-hover:text-red-950/40 transition">01</div>
+                    <div class="text-red-500 text-2xl mb-3"><i class="fa-solid fa-chess-king"></i></div>
+                    <h3 class="font-cinzel text-xl font-bold text-white group-hover:text-red-500 transition">Pakhan</h3>
+                    <p class="text-xs text-amber-600 font-semibold uppercase tracking-widest mb-3">Pemimpin Tertinggi</p>
+                    <p class="text-sm text-neutral-400">Pemegang kekuasaan mutlak atas seluruh keputusan, aturan, dan takdir keluarga Nochnaya.</p>
+                </div>
+
+                <!-- Zakone -->
+                <div class="bg-neutral-950 p-6 rounded-lg border border-amber-950/60 hover:border-amber-700 transition-all duration-300 group relative overflow-hidden shadow-xl">
+                    <div class="absolute -right-4 -bottom-4 text-neutral-900 text-7xl font-cinzel">02</div>
+                    <div class="text-amber-600 text-2xl mb-3"><i class="fa-solid fa-user-ninja"></i></div>
+                    <h3 class="font-cinzel text-xl font-bold text-white group-hover:text-amber-500 transition">Zakone</h3>
+                    <p class="text-xs text-amber-600 font-semibold uppercase tracking-widest mb-3">Wakil / Tangan Kanan</p>
+                    <p class="text-sm text-neutral-400">Mengawasi jalannya perintah Pakhan dan memimpin operasional utama secara langsung.</p>
+                </div>
+
+                <!-- Sove -->
+                <div class="bg-neutral-950 p-6 rounded-lg border border-amber-950/60 hover:border-amber-700 transition-all duration-300 group relative overflow-hidden shadow-xl">
+                    <div class="absolute -right-4 -bottom-4 text-neutral-900 text-7xl font-cinzel">03</div>
+                    <div class="text-amber-600 text-2xl mb-3"><i class="fa-solid fa-brain"></i></div>
+                    <h3 class="font-cinzel text-xl font-bold text-white group-hover:text-amber-500 transition">Sove</h3>
+                    <p class="text-xs text-amber-600 font-semibold uppercase tracking-widest mb-3">Penasihat / Strategis</p>
+                    <p class="text-sm text-neutral-400">Perencana strategi jangka panjang, negosiasi tingkat tinggi, dan perancangan taktik perang.</p>
+                </div>
+
+                <!-- Obschak -->
+                <div class="bg-neutral-950 p-6 rounded-lg border border-amber-950/60 hover:border-amber-700 transition-all duration-300 group relative overflow-hidden shadow-xl">
+                    <div class="absolute -right-4 -bottom-4 text-neutral-900 text-7xl font-cinzel">04</div>
+                    <div class="text-amber-600 text-2xl mb-3"><i class="fa-solid fa-vault"></i></div>
+                    <h3 class="font-cinzel text-xl font-bold text-white group-hover:text-amber-500 transition">Obschak</h3>
+                    <p class="text-xs text-amber-600 font-semibold uppercase tracking-widest mb-3">Pengelola Kas & Keuangan</p>
+                    <p class="text-sm text-neutral-400">Mengontrol alur dana bisnis, investasi, dan pembagian hasil operasional keluarga.</p>
+                </div>
+
+                <!-- Brigadir -->
+                <div class="bg-neutral-950 p-6 rounded-lg border border-neutral-800 hover:border-red-900 transition-all duration-300 group relative overflow-hidden shadow-xl">
+                    <div class="absolute -right-4 -bottom-4 text-neutral-900 text-7xl font-cinzel">05</div>
+                    <div class="text-red-700 text-2xl mb-3"><i class="fa-solid fa-person-military-rifle"></i></div>
+                    <h3 class="font-cinzel text-xl font-bold text-white group-hover:text-red-500 transition">Brigadir</h3>
+                    <p class="text-xs text-neutral-500 font-semibold uppercase tracking-widest mb-3">Kapten Skuad Lapangan</p>
+                    <p class="text-sm text-neutral-400">Komandan regu taktis yang memimpin aksi lapangan dan memastikan wilayah tetap kondusif.</p>
+                </div>
+
+                <!-- Boyevik -->
+                <div class="bg-neutral-950 p-6 rounded-lg border border-neutral-800 hover:border-red-900 transition-all duration-300 group relative overflow-hidden shadow-xl">
+                    <div class="absolute -right-4 -bottom-4 text-neutral-900 text-7xl font-cinzel">06</div>
+                    <div class="text-red-700 text-2xl mb-3"><i class="fa-solid fa-gun"></i></div>
+                    <h3 class="font-cinzel text-xl font-bold text-white group-hover:text-red-500 transition">Boyevik</h3>
+                    <p class="text-xs text-neutral-500 font-semibold uppercase tracking-widest mb-3">Prajurit / Petarung</p>
+                    <p class="text-sm text-neutral-400">Garda terdepan dalam menjaga pertahanan dan kekuatan tempur resmi milik keluarga.</p>
+                </div>
+
+                <!-- Yorka -->
+                <div class="bg-neutral-950 p-6 rounded-lg border border-neutral-800 hover:border-neutral-700 transition-all duration-300 group relative overflow-hidden shadow-xl md:col-span-2 lg:col-span-2">
+                    <div class="absolute -right-4 -bottom-4 text-neutral-900 text-7xl font-cinzel">07</div>
+                    <div class="text-neutral-500 text-2xl mb-3"><i class="fa-solid fa-user-clock"></i></div>
+                    <h3 class="font-cinzel text-xl font-bold text-white">Yorka</h3>
+                    <p class="text-xs text-neutral-500 font-semibold uppercase tracking-widest mb-3">Anggota Baru / Prospect</p>
+                    <p class="text-sm text-neutral-400">Calon anggota yang sedang diuji kesetiaan dan kemampuannya sebelum resmi diterima ke dalam lingkar utama keluarga.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Territory / Business Section -->
+    <section id="territory" class="py-24 bg-neutral-950 border-t border-neutral-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-red-500 uppercase">Kekuasaan & Pengaruh</span>
+                <h2 class="font-cinzel text-3xl md:text-4xl font-bold text-white mt-2">Sektor Dominasi Las Venturas</h2>
+                <div class="w-16 h-1 bg-red-600 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-b from-neutral-900 to-neutral-950 p-8 rounded-lg border border-amber-950/40 shadow-xl">
+                    <div class="w-12 h-12 bg-red-950/60 rounded flex items-center justify-center text-red-500 text-xl mb-6 border border-red-900/40">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold text-white mb-3">Las Venturas Strip</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">
+                        Mengendalikan hiburan malam, pusat taruhan, dan memberikan perlindungan eksklusif di wilayah hiburan utama.
+                    </p>
+                </div>
+
+                <div class="bg-gradient-to-b from-neutral-900 to-neutral-950 p-8 rounded-lg border border-amber-950/40 shadow-xl">
+                    <div class="w-12 h-12 bg-red-950/60 rounded flex items-center justify-center text-red-500 text-xl mb-6 border border-red-900/40">
+                        <i class="fa-solid fa-warehouse"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold text-white mb-3">Sektor Logistik Industri</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">
+                        Penguasaan atas area gudang komersial dan jalur pengiriman strategis di wilayah perbatasan Las Venturas.
+                    </p>
+                </div>
+
+                <div class="bg-gradient-to-b from-neutral-900 to-neutral-950 p-8 rounded-lg border border-amber-950/40 shadow-xl">
+                    <div class="w-12 h-12 bg-red-950/60 rounded flex items-center justify-center text-red-500 text-xl mb-6 border border-red-900/40">
+                        <i class="fa-solid fa-handshake-simple"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold text-white mb-3">Jaringan Diplomasi</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">
+                        Membangun aliansi taktis dan koneksi strategis untuk memastikan seluruh aktivitas operasional berjalan lancar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code of Silence / Join Section -->
+    <section id="join" class="py-24 bg-gradient-to-b from-neutral-950 via-amber-950/20 to-neutral-950 border-t border-neutral-800 relative">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <span class="text-xs font-bold tracking-widest text-red-600 uppercase">Seleksi Prospect (Yorka)</span>
+            <h2 class="font-cinzel text-3xl md:text-5xl font-extrabold text-white mt-2 mb-6">Siap Menjadi Bagian Nochnaya?</h2>
+            <p class="text-neutral-400 mb-10 text-sm md:text-base">
+                Langkah pertama menuju kehormatan diawali dengan komitmen. Isi formulir di bawah ini untuk memulai pengujian Anda.
+            </p>
+
+            <form onsubmit="event.preventDefault(); alert('Sumpah setia Anda telah dicatat. Brigadir kami akan menghubungi Anda secara rahasia.');" class="space-y-5 text-left bg-neutral-900/90 p-8 rounded-lg border border-amber-950/60 shadow-2xl backdrop-blur-md">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Identitas / Nama Alias</label>
+                    <input type="text" required placeholder="Masukkan nama jalanan atau identitas Anda" class="w-full bg-neutral-950 border border-neutral-800 rounded px-4 py-3 text-neutral-200 focus:outline-none focus:border-red-600 transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Frekuensi / Kontak (Discord / Radio)</label>
+                    <input type="text" required placeholder="Contoh: username#0000 atau nomor frekuensi" class="w-full bg-neutral-950 border border-neutral-800 rounded px-4 py-3 text-neutral-200 focus:outline-none focus:border-red-600 transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Pernyataan Dedikasi & Pengalaman</label>
+                    <textarea rows="4" required placeholder="Tuliskan alasan dan kontribusi yang dapat Anda berikan untuk Nochnaya..." class="w-full bg-neutral-950 border border-neutral-800 rounded px-4 py-3 text-neutral-200 focus:outline-none focus:border-red-600 transition"></textarea>
+                </div>
+                <button type="submit" class="w-full py-4 bg-red-700 hover:bg-red-800 text-white font-bold tracking-widest uppercase rounded shadow-lg shadow-red-950 transition duration-300">
+                    Kirim Sumpah Setia
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-neutral-950 border-t border-neutral-900 text-center text-xs text-neutral-600">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="font-cinzel text-sm font-bold text-neutral-400">
+                NOCHNAYA <span class="text-red-700">—</span> LAS VENTURAS
+            </div>
+            <p>&copy; 2026 Nochnaya Syndicate. All Rights Reserved. Code of Silence Enforced.</p>
+        </div>
+    </footer>
+
+    <!-- Audio Player Logic Script -->
+    <script>
+        const audio = document.getElementById('bg-music');
+        const musicText = document.getElementById('music-text');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                musicText.innerText = "Musik: Nonaktif";
+                musicIcon.innerHTML = '<i class="fa-solid fa-compact-disc"></i>';
+                isPlaying = false;
+            } else {
+                audio.play().then(() => {
+                    musicText.innerText = "Musik: Diputar";
+                    musicIcon.innerHTML = '<i class="fa-solid fa-compact-disc fa-spin" style="animation-duration: 4s;"></i>';
+                    isPlaying = true;
+                }).catch(error => {
+                    console.log("Autoplay diblokir oleh browser:", error);
+                });
+            }
+        }
+
+        // Putar audio secara otomatis pada interaksi pertama pengguna (kebijakan peramban modern)
+        document.addEventListener('click', function startAudioOnFirstInteraction() {
+            if (!isPlaying) {
+                toggleAudio();
+            }
+            document.removeEventListener('click', startAudioOnFirstInteraction);
+        }, { once: true });
+    </script>
+
+</body>
+</html>
